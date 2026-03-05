@@ -1,0 +1,40 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/devkerja?currentSchema=task_api
+    username: teckchuan98
+    password:
+  security:
+    debug: true
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        default_schema: task_api
+        hbm2ddl:
+          create_namespaces: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  error:
+    include-message: never
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.security.web.FilterChainProxy: TRACE
+    org.springframework.security.web.DefaultSecurityFilterChain: DEBUG
+    org.springframework.security.web.debug: DEBUG
+
+app:
+  session:
+    timeout-hours: 12
+  rate-limit:
+    login-capacity: 10
+    login-refill-minutes: 1
+    api-capacity: 10
+    api-refill-seconds: 1
